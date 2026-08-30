@@ -86,14 +86,22 @@ claude-code-statusline/
 │       │   ├─ 標籤: 🔵 藍色
 │       │   └─ 技能: PEP 8、Type Hints、最佳實踐
 │       │
-│       └── technical-translator-zh-tw.md  # 繁體中文翻譯代理
+│       ├── technical-translator-zh-tw.md  # 繁體中文翻譯代理
+│       │   ├─ 模型: Claude 3.5 Sonnet
+│       │   ├─ 用途: 技術文件翻譯
+│       │   ├─ 適用: API 文件、程式碼註解
+│       │   ├─ 標籤: 🟢 綠色
+│       │   └─ 技能: 技術術語、台灣用語、自然翻譯
+│       │
+│       └── personal-code-reviewer.md  # 程式碼審查代理
 │           ├─ 模型: Claude 3.5 Sonnet
-│           ├─ 用途: 技術文件翻譯
-│           ├─ 適用: API 文件、程式碼註解
-│           ├─ 標籤: 🟢 綠色
-│           └─ 技能: 技術術語、台灣用語、自然翻譯
+│           ├─ 用途: 專案程式碼審查
+│           ├─ 適用: 檔案／diff／commit 審查、分級回報
+│           ├─ 標籤: 🟠 橘色
+│           └─ 技能: 正確性、安全性、可維護性、效能檢查
 │
 └── 📦 版本控制
+    ├── .gitignore                     # Git 忽略規則（編譯產物、系統暫存檔）
     └── .git/                          # Git 版本歷史紀錄
 ```
 
@@ -201,9 +209,9 @@ java BubbleSort
 
 ### AI 代理配置 / AI Agent Configurations
 
-本專案包含 5 個專業 AI 代理，每個代理針對特定程式語言或任務優化。所有代理均使用 **Claude 3.5 Sonnet** 模型，配置檔案存放在 `.claude/agents/` 目錄。
+本專案包含 6 個專業 AI 代理，每個代理針對特定程式語言或任務優化。所有代理均使用 **Claude 3.5 Sonnet** 模型，配置檔案存放在 `.claude/agents/` 目錄。
 
-The project includes 5 professional AI agents, each optimized for specific programming languages or tasks. All agents use the **Claude 3.5 Sonnet** model, with configurations stored in the `.claude/agents/` directory.
+The project includes 6 professional AI agents, each optimized for specific programming languages or tasks. All agents use the **Claude 3.5 Sonnet** model, with configurations stored in the `.claude/agents/` directory.
 
 ---
 
@@ -307,6 +315,26 @@ The project includes 5 professional AI agents, each optimized for specific progr
 
 ---
 
+### 6️⃣ 程式碼審查員 / Personal Code Reviewer
+
+**檔案**: `personal-code-reviewer.md`
+
+| 屬性 | 詳情 |
+|------|------|
+| **用途** | 專案程式碼審查，回報結構化的繁體中文審查結果 |
+| **適用情景** | 審查指定檔案、diff、最近的 commit 或 PR |
+| **模型** | Claude 3.5 Sonnet |
+| **顏色標籤** | 🟠 橘色 |
+
+**專業技能**：
+
+- 正確性、安全性、可讀性、一致性、效能與測試覆蓋六大面向檢查
+- 明確區分「需要修正」與「建議改善」兩級嚴重度
+- 標註精確的檔案路徑與行號（`file_path:line_number`）
+- 僅提供審查意見，不主動修改程式碼
+
+---
+
 ### ⚙️ 狀態指令 / Status Command
 
 **檔案**: `status_command.sh`
@@ -345,7 +373,7 @@ echo '{"model": {"display_name": "Claude 3.5 Sonnet"}, "cost": {"total_cost_usd"
 
 ### AI 驅動開發 / AI-Driven Development
 
-- ✅ 5 個專業 AI 代理配置
+- ✅ 6 個專業 AI 代理配置
 - ✅ 針對不同程式語言優化
 - ✅ 可快速生成高品質代碼
 
@@ -375,6 +403,7 @@ echo '{"model": {"display_name": "Claude 3.5 Sonnet"}, "cost": {"total_cost_usd"
 | [Java 代碼生成器](.claude/agents/java-code-generator.md) | Java 開發代理 |
 | [Python 代碼作者](.claude/agents/python-code-writer.md) | Python 開發代理 |
 | [技術翻譯器](.claude/agents/technical-translator-zh-tw.md) | 繁體中文翻譯代理 |
+| [程式碼審查員](.claude/agents/personal-code-reviewer.md) | 程式碼審查代理 |
 
 ---
 
@@ -414,9 +443,9 @@ copies or substantial portions of the Software.
 
 ---
 
-**最後更新 / Last Updated**: 2025年11月16日
+**最後更新 / Last Updated**: 2026年08月30日
 
-**版本 / Version**: 1.0.0
+**版本 / Version**: 1.1.0
 
 **狀態 / Status**: ✅ 完成 / Complete
 
@@ -499,14 +528,22 @@ claude-code-statusline/
 │       │   ├─ Tag: 🔵 Blue
 │       │   └─ Skills: PEP 8, Type Hints, best practices
 │       │
-│       └── technical-translator-zh-tw.md  # Traditional Chinese Translation Agent
+│       ├── technical-translator-zh-tw.md  # Traditional Chinese Translation Agent
+│       │   ├─ Model: Claude 3.5 Sonnet
+│       │   ├─ Purpose: Technical documentation translation
+│       │   ├─ Use Cases: API docs, code comments
+│       │   ├─ Tag: 🟢 Green
+│       │   └─ Skills: Technical terminology, Taiwan conventions, natural translation
+│       │
+│       └── personal-code-reviewer.md  # Code Review Agent
 │           ├─ Model: Claude 3.5 Sonnet
-│           ├─ Purpose: Technical documentation translation
-│           ├─ Use Cases: API docs, code comments
-│           ├─ Tag: 🟢 Green
-│           └─ Skills: Technical terminology, Taiwan conventions, natural translation
+│           ├─ Purpose: In-project code review
+│           ├─ Use Cases: File/diff/commit review, severity-tiered reporting
+│           ├─ Tag: 🟠 Orange
+│           └─ Skills: Correctness, security, maintainability, performance checks
 │
 └── 📦 Version Control
+    ├── .gitignore                     # Git ignore rules (build artifacts, OS files)
     └── .git/                          # Git Version History
 ```
 
@@ -671,6 +708,17 @@ This project includes detailed background information files:
   - 自然流暢的繁體中文表達
   - 完整保留原始格式與結構
 
+#### 程式碼審查員 (personal-code-reviewer)
+
+- **模型**: Claude 3.5 Sonnet
+- **用途**: 審查專案程式碼並以繁體中文回報結構化結果
+- **適用情景**: 審查指定檔案、diff、最近的 commit 或 PR
+- **特色**:
+  - 涵蓋正確性、安全性、可讀性、一致性、效能、測試覆蓋六大面向
+  - 明確區分「需要修正」與「建議改善」兩級嚴重度
+  - 標註精確的 `file_path:line_number`
+  - 僅提供審查意見，不主動修改程式碼
+
 ### 狀態指令 (Status Command)
 
 專案包含 `status_command.sh` 腳本，用於顯示模型名稱和成本資訊。該腳本：
@@ -742,6 +790,17 @@ The project includes multiple AI agent configurations to assist with development
   - Follows Taiwan's software engineering conventions
   - Natural and fluent Traditional Chinese
   - Maintains original formatting and structure
+
+#### Personal Code Reviewer (personal-code-reviewer)
+
+- **Model**: Claude 3.5 Sonnet
+- **Purpose**: Reviews project code and reports structured findings in Traditional Chinese
+- **Use Cases**: Reviewing a specified file, diff, recent commit, or PR
+- **Features**:
+  - Covers correctness, security, readability, consistency, performance, and test coverage
+  - Clearly separates "must-fix" from "suggested improvement" severity tiers
+  - Annotates precise `file_path:line_number` references
+  - Review-only — does not modify code unless explicitly asked
 
 ### Status Command
 
