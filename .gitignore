@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# C/C++ build artifacts
+*.o
+*.obj
+*.out
+*.exe
+bubble_sort
+quick_sort
+merge_sort
+
+# Java
+*.class
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Editor
+.vscode/
+.idea/
+*.swp
